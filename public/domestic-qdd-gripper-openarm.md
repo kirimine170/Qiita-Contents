@@ -87,18 +87,22 @@ r = \frac{mz}{2} = \frac{1 \times 20}{2} = 10\ \mathrm{mm}
 
 | 部品 | 型番／仕様 | 数量 | 役割 |
 | --- | --- | ---: | --- |
-| QDDアクチュエータ | QDXP1-53-2.5-24-C | 1 | 駆動源 |
-| ピニオン（平歯車） | S1S20B\*1008 | 1 | 回転から直線運動への変換 |
-| ラックギア | LRGEA1.0HT-120-K2-B50-WMC4 | 2 | 左右の爪への動力伝達 |
-| ミニチュアリニアガイド | SSEB13-120 | 2組 | 直線移動の案内 |
-| 六角穴付ボルト | CSH-ST-M2.5-8 | 7 | 固定 |
-| ボルト | CBE3-12 | 18 | 固定 |
+| QDDアクチュエータ | [QDXP1-53-2.5-24-C](https://jp.misumi-ec.com/vona2/detail/110311414349/) | 1 | 駆動源 |
+| ピニオン（平歯車） | [S1S20B\*1008](https://jp.misumi-ec.com/vona2/detail/221000073139/) | 1 | 回転から直線運動への変換 |
+| ラックギア | [LRGEA1.0HT-120-K2-B50-WMC4](https://jp.misumi-ec.com/vona2/detail/110300429920/) | 2 | 左右の爪への動力伝達 |
+| ミニチュアリニアガイド | [SSEB13-120](https://jp.misumi-ec.com/vona2/detail/110302586530/) | 2組 | 直線移動の案内 |
+| 六角穴付ボルト | [CSH-ST-M2.5-8](https://jp.misumi-ec.com/vona2/detail/221303734948/) | 7 | 固定 |
+| 六角穴付ボルト（三価クロメート） | [CBE3-12](https://jp.misumi-ec.com/vona2/detail/110302280360/) | 18 | 固定 |
 
-主要な機械要素は，[ミスミのラックギア](https://jp.misumi-ec.com/vona2/detail/110300429920/)，[リニアガイド](https://jp.misumi-ec.com/special/linearguide/misumi/product_details/)，[協育歯車工業の平歯車](https://jp.misumi-ec.com/vona2/detail/221000073139/)など，国内の販売窓口から選定できる製品を使う構成としています．
+今回使用している市販の機械部品は，すべてミスミで調達しています．
 
 ### 自分たちで設計する部品はすべてmeviyで調達する
 
 市販品をそのまま組み合わせるだけでは成立しない部分は，専用部品として設計しています．今回は，これらの専用部品をすべてmeviyで調達できることを設計の前提としています．
+
+![独自設計したリニアガイドブロック固定プレート，開方向の機械ストッパ，モータ・ピニオン接続アダプタ](https://raw.githubusercontent.com/kirimine170/Qiita-Contents/master/image/domestic-qdd-gripper-openarm/04_custom_parts.png)
+
+*図3．独自設計部品の例．リニアガイドブロック固定プレート，開方向の機械ストッパ，モータとピニオンを接続するアダプタを全体のCADモデルから抽出しました．*
 
 - モータとピニオンを接続するアダプタ
 - モータプレート，リニアガイドのブロックを固定するプレート
@@ -131,7 +135,7 @@ meviyでは，3D CADデータをアップロードして加工部品の見積も
 
 ![現在設計中の爪と接続部品](https://raw.githubusercontent.com/kirimine170/Qiita-Contents/master/image/domestic-qdd-gripper-openarm/03_finger_detail.png)
 
-*図3．現在の爪周辺のCAD．爪，ブリッジプレート，ラック端部ブロックを別部品としています．*
+*図4．現在の爪周辺のCAD．爪，ブリッジプレート，ラック端部ブロックを別部品としています．*
 
 爪は，ロボットが物体と直接接触する部分です．同じ駆動機構でも，爪先の形状や長さ，厚さ，接触面の材質が変われば，把持できる対象も変わります．
 
@@ -145,7 +149,7 @@ Unitree G1への取り付けに続き，OpenArmでも利用できるように取
 
 [OpenArmのハードウェア資料](https://docs.openarm.dev/hardware/specifications/gripper/)では，カスタムエンドエフェクタの取り付け方が案内されています．対象バージョンの手首インターフェースに合わせてアダプタを設計し，グリッパ全体の重量・重心，取付部の強度，腕との干渉，電源とCAN通信の接続方法を確認する必要があります．
 
-今後の動作検証には，ManmaruAIでも扱っている **reBot Arm B601** を使って実機テストを行う予定です．
+今後の動作検証には，ManmaruAIでも扱っているSeeed Studioの **[reBot Arm B601](https://huggingface.co/docs/lerobot/ja/rebot_b601)** を使って実機テストを行う予定です．B601はLeRobotに対応しているロボットアームであり，今後はこうしたSeeed Studio製のロボットアームにもグリッパを展開していきたいと考えています．
 
 試験では，グリッパ単体の動作を確認したうえで，アームに搭載したときの開閉動作，対象物の把持，繰返し再現性などを確認したいと考えています．機械的な干渉がないことを確認し，低速・低トルクから段階的に試験します．
 
@@ -156,7 +160,7 @@ Unitree G1への取り付けに続き，OpenArmでも利用できるように取
 グリッパの駆動機構を共通化し，ロボット側との接続をアダプタで吸収することで，複数のロボットに展開できる構成を目指しています．今後，以下の取付アダプタの設計データも公開したいと考えています．
 
 - Unitree G1向け
-- LeRobot向け（対応するロボットアームの取付仕様に合わせたもの）
+- LeRobot向け（Seeed StudioのreBot Arm B601を中心に，Seeed Studio製のアームへの展開も目指す）
 - OpenArm向け
 
 アダプタの設計データと，国内で手配できる市販品・加工部品を組み合わせれば，読者の皆さんも同様のグリッパを製作し，自分のロボットに合わせてカスタマイズできるようになることを期待しています．
@@ -179,6 +183,9 @@ Unitree G1への取り付けに続き，OpenArmでも利用できるように取
 - [ミスミ：QDXPシリーズ 関節アクチュエータ](https://jp.misumi-ec.com/vona2/detail/110311414349/)
 - [ミスミ：QDXPシリーズ用 USBシリアルモジュール](https://jp.misumi-ec.com/vona2/detail/110311417859/)
 - [ミスミ：ラックギア L寸指定タイプ](https://jp.misumi-ec.com/vona2/detail/110300429920/)
-- [ミスミ：ミスミ製リニアガイド商品情報](https://jp.misumi-ec.com/special/linearguide/misumi/product_details/)
+- [ミスミ：ミニチュアリニアガイド 標準ブロック](https://jp.misumi-ec.com/vona2/detail/110302586530/)
+- [ミスミ：六角穴付ボルト（CSH-ST）](https://jp.misumi-ec.com/vona2/detail/221303734948/)
+- [ミスミ：六角穴付ボルト 三価クロメート（CBE）](https://jp.misumi-ec.com/vona2/detail/110302280360/)
+- [LeRobot公式ドキュメント：Seeed Studio reBot B601](https://huggingface.co/docs/lerobot/ja/rebot_b601)
 - [ミスミ：協育歯車工業 平歯車 モジュール1 S45Cタイプ](https://jp.misumi-ec.com/vona2/detail/221000073139/)
 - [Manmaru YOR公式サイト](https://yor.manmaruai.co.jp/ja)

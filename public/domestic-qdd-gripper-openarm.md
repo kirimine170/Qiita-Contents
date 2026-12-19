@@ -57,9 +57,9 @@ QDD（Quasi-Direct Drive）は，比較的低い減速比の減速機を利用�
 
 回転運動を直線運動に変換するために，今回はラック＆ピニオン機構を採用しました．
 
-![ピニオンと2本のラック，リニアガイド．2本のラックは互いに反対方向へ移動する](https://raw.githubusercontent.com/kirimine170/Qiita-Contents/master/image/domestic-qdd-gripper-openarm/02_rack_pinion_mechanism.png)
+![ピニオンと2本のラック，リニアガイド．2本のラックは互いに反対方向へ移動する](https://raw.githubusercontent.com/kirimine170/Qiita-Contents/master/image/domestic-qdd-gripper-openarm/02_rack_pinion_mechanism.png?v=2)
 
-*図2．ラック，ピニオン，リニアガイドを抽出した機構図．*
+*図2．ラック＆ピニオンによる平行開閉機構．*
 
 中央のピニオンを2本のラックで挟むように配置します．ピニオンを回転させると，片方のラックは右方向へ，もう片方は左方向へ移動します．この動きを爪へ伝えることで，左右の爪を機械的に同期させられます．
 
@@ -102,7 +102,7 @@ r = \frac{mz}{2} = \frac{1 \times 20}{2} = 10\ \mathrm{mm}
 
 ![独自設計したリニアガイドブロック固定プレート，開方向の機械ストッパ，モータ・ピニオン接続アダプタ](https://raw.githubusercontent.com/kirimine170/Qiita-Contents/master/image/domestic-qdd-gripper-openarm/04_custom_parts.png)
 
-*図3．独自設計部品の例．リニアガイドブロック固定プレート，開方向の機械ストッパ，モータとピニオンを接続するアダプタを全体のCADモデルから抽出しました．*
+*図3．独自設計部品．左からリニアガイドブロック固定プレート，開方向の機械ストッパ，モータ・ピニオン接続アダプタ．*
 
 - モータとピニオンを接続するアダプタ
 - モータプレート，リニアガイドのブロックを固定するプレート

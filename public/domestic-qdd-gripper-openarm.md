@@ -7,7 +7,7 @@ tags:
   - ハードウェア
   - AdventCalendar
 private: true
-updated_at: '2026-12-19T12:46:31+09:00'
+updated_at: '2026-12-19T12:48:37+09:00'
 id: 5d42b4743671d8954a2f
 organization_url_name: null
 slide: false

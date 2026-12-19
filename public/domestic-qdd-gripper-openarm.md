@@ -1,17 +1,19 @@
 ---
 title: ミスミのQDDモータで，国内調達できる部品からロボットグリッパを作ってみる
 tags:
-- OpenArm
-- ロボット
-- グリッパ
-- ハードウェア
-- AdventCalendar
+  - OpenArm
+  - ロボット
+  - グリッパ
+  - ハードウェア
+  - AdventCalendar
 private: true
-updated_at: null
-id: null
+updated_at: '2026-12-19T12:30:45+09:00'
+id: 5d42b4743671d8954a2f
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 こんにちは，ManmaruAIです．
 
